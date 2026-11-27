@@ -1,0 +1,12 @@
+<header>
+  {{- if not .IsHome }}
+  <a class="wordmark" href="{{ "/" | relURL }}">Rhys Streefland</a>
+  {{- end }}
+  <nav aria-label="Main">
+    <a href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>Home</a>
+    <a href="{{ "/projects/" | relURL }}"{{ if eq .RelPermalink "/projects/" }} aria-current="page"{{ end }}>Projects</a>
+    {{- if where .Site.RegularPages "Section" "posts" }}
+    <a href="{{ "/posts/" | relURL }}"{{ if eq .Section "posts" }} aria-current="page"{{ end }}>Writing</a>
+    {{- end }}
+  </nav>
+</header>
